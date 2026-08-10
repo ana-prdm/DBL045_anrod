@@ -1,0 +1,12 @@
+This module is used to build datasets needed for the downstream analyses,
+particularly to train the residue scoring module (Module 2)
+
+To use: 
+-Place complex structures in inputs/complex_pdbs
+-Place target structures in inputs/target_pdbs
+-Place a csv with binding data in inputs:
+    Columns: binder_id,binder,target_id,chain1 (in chain1, specify which chain is the target)
+
+Run in python with _01_data_main.py or submit to queue using _00_submit.sh 
+
+Configuration can be changed in config.yaml 

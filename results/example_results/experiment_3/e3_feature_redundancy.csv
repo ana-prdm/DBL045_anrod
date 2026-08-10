@@ -1,0 +1,13 @@
+feature_1,feature_2,abs_corr
+net_charge,net_charge_per_residue,0.964553742468264
+hopp_woods_mean,abs_charge_per_residue,0.9454354600205072
+abs_charge_sum,abs_charge_per_residue,0.9335247539187934
+hydrophobicity_mean,hopp_woods_mean,0.9008570194190293
+hopp_woods_mean,abs_charge_sum,0.8986279998802282
+hydrophobicity_mean,hbonds_mean,0.8973738460000438
+hopp_woods_mean,hbonds_mean,0.8860798057324607
+net_charge_per_residue,frac_positive,0.8858428176510041
+hydrophobicity_mean,frac_hydrophobic,0.880067412822582
+abs_charge_per_residue,frac_positive,0.8708655960839343
+hbonds_mean,abs_charge_sum,0.8603423525546345
+net_charge,frac_positive,0.859026565866199

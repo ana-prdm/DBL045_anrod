@@ -1,0 +1,7 @@
+feature_1,feature_2,abs_corr
+net_charge,net_charge_per_residue,0.9278735788771842
+frac_helix,frac_coil,0.9142668382545697
+hopp_woods_mean,abs_charge_per_residue,0.9057892441783642
+hydrophobicity_mean,frac_hydrophobic,0.8764787197810288
+hydrophobicity_mean,hbonds_mean,0.872596209153129
+abs_charge_sum,abs_charge_per_residue,0.8643075863801626

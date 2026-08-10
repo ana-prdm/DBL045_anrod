@@ -1,0 +1,13 @@
+# Configuration file for the protein hotspot identification pipeline
+
+# Add your target pdb file into the 'input_pdb' folder and specify the file name here
+
+#pdb_file: "test_fgf2.pdb" # Input PDB file name
+
+# Thresholds and parameters for the pipeline
+# Modify these parameters as needed to optimize hotspot identification for your specific protein
+
+model:
+    K_outer: 5
+    K_inner: 3
+    use_groups: false

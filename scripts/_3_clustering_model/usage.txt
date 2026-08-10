@@ -1,0 +1,13 @@
+Inputs: 
+    target_dir = Path("inputs/target_dir")
+    res_scores_csv = Path("inputs/res_scores.csv")
+    res_data_csv = Path("inputs/res_data.csv")
+
+Outputs: 
+    patch_csv = output_dir/"patches.csv"
+    patch_data_csv = output_dir/"patch_data.csv"
+    cluster_output_csv=output_dir/"cluster_output.csv"
+    cluster_profiles_csv=output_dir/"cluster_profiles.csv"
+    feature_importance_csv=output_dir/"feature_importance.csv"
+
+    

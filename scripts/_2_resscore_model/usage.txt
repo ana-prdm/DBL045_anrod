@@ -1,0 +1,6 @@
+This module is used to train the residue scoring regression module
+
+To use: 
+-Place feature data (feature_data.csv) obtained from Module 1 in inputs
+
+Run in python with _01_data_main.py or submit to queue using _00_submit.sh 

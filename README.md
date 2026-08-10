@@ -1,154 +1,131 @@
-# 🚀 DBL Project Template
+# 🎯 DBL Project (DBL045_CL): Automated Target Characterization Module
 
-This guide is meant for students joining the DBL.  
+# Overview
+The goal of this module is to automate target characterization for *de novo* binder design. Starting from a set of target conformations, the pipeline scores surface residues by their likelihood of participating in a protein–protein interface, groups high-scoring residues into candidate interaction patches (and their hotspots), clusters patches by their physicochemical properties, and recommends target-specific *in silico* metrics and filtering thresholds for binder design campaigns.
 
-Follow the instructions and contact your supervisor or [laugon@dtu.dk](mailto:laugon@dtu.dk) if you have any questions :)
+It is designed to run downstream of Modules 1–2 of the Closed Loop target-preparation pipeline (structure cleaning + GaMD conformational sampling) and to feed the resulting hotspots, metrics, and thresholds into the binder design step, all without expert intervention.
 
-Welcome new student!
 
----
+# Usage
 
-## 0. Before you start
-As a member of the DBL, your project will have a **project ID** that looks like `DBL123` (e.g. *DBL046*).  
-Ask your supervisor to find out what your project ID is.  
-
-Once you have access to [DTU's HPC](https://www.hpc.dtu.dk/?page_id=497), login to the HPC. This is your **home folder**.  
-
-1. Access HPC.  
-2. Inside your home directory, create a **work directory** named after your `projectID_nameID` (e.g. `DBL046_johndoe`).  
-   This is the folder where you’ll be working from now on.  
-
-Example:
+### 1. Clone the Github repository
 ```bash
-cd ~
-mkdir DBL046_johndoe
-cd DBL046_johndoe
+git clone https://github.com/<your-org>/DBL045_CL_aprdm.git
+
+cd DBL045_CL_aprdm
 ```
----
 
-## 1. Create your new project repository
-1. Go to this template’s GitHub page.  
-2. Click the green **“Use this template”** button → **“Create a new repository”**.  
-3. Name your new repo with project identifier and DTU name in your credentials (e.g. `DBL123_johndoe`).  
-4. Click **Create repository**.  
-
-You now have your **own copy** of this structure on GitHub.  
-
----
-
-## 2. Get the project onto your computer or HPC
-
-Navigate to your project mother folder in the HPC or your local computer (e.g. DBL000).
-
-### Option A — Using Git
-```bash
-git clone https://github.com/<your-github-username>/<your-new-DBL-project-repo>.git
-cd <your-new-repo>
-```
-note: it should look like https://github.com/johnsgit9/DBL123_johndoe.git
-
-### Option B — Download as ZIP
-On your repo page, click Code → Download ZIP.
-Unzip it and manually move the folder where you want it.
-
-
-## 3. Set up the Python environment
-
-This template includes a minimal Conda environment file (environment.yml).
-You can use it to create a consistent Python environment:
+### 2. Create the conda environment
 ```bash
 conda env create -f environment.yml
-conda activate labproj
+
+conda activate target-char
 ```
 
-## 4. Folder structure
+### 3. Prepare the input
+Place the target PDB files in the input directory. The pipeline expects a directory of PDB structures (e.g. the conformations produced by the previous module), and, for training/analysis, a directory of target–partner complexes plus a `.csv` with experimental binding outcomes.
+
+### 4. Edit the config.yaml file
+Modify pipeline parameters if needed. The main configurable parameters and their defaults are:
+
+| Parameter | Description | Default |
+|---|---|---|
+| `sasa_threshold` | Relative SASA cutoff defining surface residues | 0.20 |
+| `neighborhood_radius` | Radius for neighbourhood feature calculation | 8 Å |
+| `patch_radius` | Radius used for patch extraction | 10 Å |
+| `patch_n_residues` | Number of neighbours in count-based patches | 20 |
+| `min_patch_size` | Minimum number of residues per patch | 10 |
+| `n_hotspots` | Number of highest-scoring residues reported | 5 |
+
+### 5. Run the pipeline
+Each of the modules can be run in its own directory using `main.py`:
+
 ```bash
-project_name/
-├── README.md             # Overview and clear instructions on how to run
-├── LICENSE               # (if open source or shared)
-├── environment.yml       # or requirements.txt / pyproject.toml
-├── data/                 # Raw or processed data (usually .gitignored)
-│   ├── raw/              # Untouched data
-├── notebooks/            # Jupyter/Colab notebooks for exploration
-├── src/                  # Reusable code (functions, classes, modules) "shelf"
-│   ├── __init__.py
-│   ├── config.py
-│   ├── preprocessing.py
-│   └── plotting.py      
-│   └── utils/            # Reusable helper functions
-├── scripts/              # sequential pipeline steps "recipe"
-│   ├── 00_sumbit.sh
-│   ├── 01_preprocess.py
-│   ├── 02_train.py
-│   └── 03_plot_results.py
-├── tmp/                  # Unit tests / experiment validation
-├── results/              # Outputs (figures, logs, metrics)
-│   ├── figures/
-│   └── logs/
-└── docs/                 # Project documentation (.ppt, posters, manuscripts)
+python main.py
 ```
-
-## 5. Numbering convention for scripts and results
-
-The numbering of files in `scripts/` should match the **order of the pipeline** (just like following a recipe).  
-- Example: `01_preprocess.py` → run first, then `02_train.py` → run second, etc.
-
-All outputs generated in the `results/` folder should also include the **same step number** in their filenames.  
-This makes it clear **which script produced which result** (see example below).
-
-### Example pipeline
-```bash
-Scripts:
-scripts/
-├── 00_sumbit.sh
-├── 01_preprocess.py
-├── 02_train.py
-└── 03_plot_results.py
-```
-
-Results:
-```bash
-results/
-├── 01_preprocess_summary.json # created by 01_preprocess.py
-├── 02_model.pkl # created by 02_train.py
-└── 03_training_curve.png # created by 03_plot_results.py
-```
-
-## 6. Running the full pipeline
-
-Each script in `scripts/` is designed as one step in your workflow (like steps in a recipe).  
-- Scripts are **numbered** to indicate their order.  
-- Outputs in `results/` should also use the same number prefix so it’s clear which step generated them.  
-
-To make it easier to run everything in one go, you can add a **master script** called `run_pipeline.py`.  
-This script will automatically execute all numbered scripts in `scripts/` in the correct order.
+The specific inputs and outputs of each module can be found in a `usage.txt` file.
 
 
-### Example `run_pipeline.py`
-```python
-import subprocess
-import os
-import glob
+# Module structure
 
-def run_pipeline():
-    # find all numbered scripts
-    steps = sorted(glob.glob(os.path.join("scripts", "[0-9][0-9]_*.py")))
-    for step in steps:
-        print(f"\n🚀 Running {step} ...")
-        subprocess.run(["python", step], check=True)
+## Module 1 — Target analysis (dataset generation)
+Converts each protein structure into a per-residue feature table. Only surface residues (those above the `sasa_threshold`) are kept for downstream analysis.
 
-if __name__ == "__main__":
-    run_pipeline()
-```
+### 01. SASA
+The solvent-accessible surface area (SASA) of each residue is calculated with the **FreeSASA** library, using the Lee–Richards rolling-probe algorithm with a 1.4 Å probe. Relative SASA (`rel_sasa`) is obtained by normalising against the maximum SASA per amino acid. Residues with `rel_sasa` above the threshold (default 0.20, i.e. >20% exposure) are defined as surface residues. `rel_sasa` is also reused later to weight features such as hydrophobicity, polarity, and charge.
 
-## Notes
+### 02. Secondary structure
+Using Biopython and **DSSP**, the secondary structure of each residue is assigned and simplified into three classes (`ss_simple`), since these are the most relevant for binder design:
 
-Use /tmp as a sandbox for scratch or temporary files. This avoids cluttering your project directories with intermediate junk. :)
+- **H** = Helix
+- **B** = Beta strand
+- **C** = Coil / Loop
 
-We advise you to use version control with Git. Use the provided .gitignore file to manage which files should (and shouldn’t) be pushed to GitHub. Typically, you should never push raw data or large result files — only code and configs. If in doubt, ask your supervisor before committing data or outputs.
+### 03. Hydrophobicity
+Per-residue hydrophobicity is computed with the **Kyte–Doolittle** scale. An rel_SASA-weighted version is also stored, since only the solvent-exposed part of a residue can directly affect an interaction.
 
-Welcome to the DBL! We hope you have a lot of fun doing science with us.
+### 04. Polarity & charge
+Hydrophilicity is scored with the **Hopp–Woods** scale (`hw_score`), and formal charge is assigned at physiological pH (7.4) from standard amino acid properties. Because Hopp–Woods is an inverse-hydrophobicity scale, a negative value means the residue favours hydrophobic interface participation. Weighted versions of each feature (raw value × `rel_sasa`) are also computed.
+
+### 05. Flexibility
+Per-residue flexibility depends on the input structure type:
+- **X-ray / CryoEM:** experimental **B-factors** (mean over atoms), normalised.
+- **AlphaFold / predicted:** **pLDDT** (0–100). Since high pLDDT means high confidence (i.e. low flexibility), regions with low pLDDT are treated as more flexible.
+
+> Note: B-factors and pLDDT describe different physical quantities and are not directly comparable. Standardising within each structure removes scale differences but not this conceptual gap. If experimental and predicted structures are ever mixed, a consistent flexibility descriptor (e.g. RMSF from the MD module) should be used.
+
+### 06. Hydrogen bonding
+Potential hydrogen-bond donors and acceptors are identified with the **HBPLUS** algorithm (via OpenBabel). Backbone and side-chain H-bond partners are counted per residue, and **unsatisfied surface donors/acceptors** are flagged, as these represent costly desolvation penalties that affect binding difficulty.
+
+### 07. Neighbourhood features
+For each surface residue, features of its local environment are aggregated over all *surface* residues within `neighborhood_radius` (default 8 Å, Cα–Cα). The **mean** (general environment) and **standard deviation** (variability) of each per-residue feature are stored, since interface formation depends not only on a residue but also on its surroundings.
+
+**Output:** a `.csv` of per-residue features, with an interface label per residue.
+
+---
+
+## Module 2 — Residue scoring
+A **ridge regression** model (L2-regularised linear regression) is trained to predict whether a surface residue belongs to a protein–protein interface, and outputs a continuous score per residue (higher = more interface-like).
+
+- **Interface labels:** target residues with any atom within 5 Å of a binder atom are labelled positive (`interface = 1`); all other surface residues are negative (`interface = 0`). For predicted binder datasets, residues in the interfaces of *unsuccessful* binders are also labelled negative.
+- **Preprocessing:** features are standardised (zero mean, unit variance) since ridge regression is sensitive to magnitude.
+- **Training:** the regularisation strength λ is chosen by 5-fold cross-validation, then the model is refit. Ridge was chosen for interpretability of feature weights and to limit overfitting given the dataset size. For the PPI datasets, residues from the same protein are kept in the same fold to improve generalisation to unseen targets.
+
+**Output:** a trained model (`.pkl`: weights + scaler) and per-residue scores.
+
+---
+
+## Module 3 — Interaction patch identification, characterisation & clustering
+Groups high-scoring residues into interaction patches, describes them, and attempts to cluster them.
+
+- **Patch definition:** for each surface residue, a patch is built from all surface residues within `patch_radius` (default 10 Å from the centre Cα).
+- **Patch scoring:** each patch is scored as the **mean** residue score of its members (favouring broadly high-scoring patches over single-residue spikes). Patches are ranked; the top-scoring ones are kept and their highest-ranked residues are saved as **hotspots**.
+- **Patch features:** distributional statistics (mean, std, median, 25th/75th percentile) of each residue feature, plus total patch area, secondary-structure composition (fraction helix/strand/coil), and unsatisfied H-bond donors/acceptors.
+- **Clustering:** dimensionality is reduced with **PCA** (retaining 90% variance), then patches are clustered with **HDBSCAN**, a density-based algorithm chosen because it only forms clusters where real density differences exist (useful for exploratory analysis; it does not force groupings).
+
+**Output:** ranked patches with characteristics, cluster labels, a most-variable-feature plot, and model files.
+
+---
+
+## Module 4 — Metric & threshold recommendation
+For each patch cluster (or, when clusters aren't recovered, each target), the predictive power of the available *in silico* metrics (ipAE, ipTM, pLDDT, interface area, shape complementarity, Rosetta interface energy terms, etc.) is assessed against experimental binding success using **ROC-AUC**. For the best metric(s), an optimal filtering threshold is chosen with the **Youden index** (maximising sensitivity + specificity).
+
+**Output:** a `.csv` of the most informative metrics and thresholds per cluster/target.
+
+---
+
+## Module 5 — Prediction pipeline
+Runs a new set of PDB targets end-to-end through Modules 1–3: surface features are extracted, residues are scored and ranked, patches and hotspots are identified and characterised, targets are grouped.
+
+**Output:** final hotspots and potential target classes
 
 
-
-
+# References
+1. FreeSASA — Mitternacht (2016)
+2. Lee & Richards (1971)
+3. Kyte & Doolittle (1982)
+4. Hopp & Woods (1981)
+5. DSSP — Kabsch & Sander (1983)
+6. HBPLUS — McDonald & Thornton (1994)
+7. HDBSCAN — Malzer & Baum (2020)
+8. Youden index — Youden (1950)

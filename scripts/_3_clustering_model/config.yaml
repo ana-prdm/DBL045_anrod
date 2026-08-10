@@ -1,0 +1,21 @@
+# Configuration file for the protein hotspot identification pipeline
+
+# Add your target pdb file into the 'input_pdb' folder and specify the file name here
+
+#pdb_file: "test_fgf2.pdb" # Input PDB file name
+
+# Thresholds and parameters for the pipeline
+# Modify these parameters as needed to optimize hotspot identification for your specific protein
+
+patches: 
+  patch_type: "angstrom"    # "angstrom" or "n_residues"
+  patch_size: 10            # Å cutoff or number of residues
+  n_patches: 3
+
+classification: 
+  method: hdbscan        #"kmeans" | "hierarchical" | "gmm" | "hdbscan" | "quantile"
+  max_clusters: 10
+  variance_threshold: 0.90
+  n_clusters: 4
+  run_hdbscan_diagnostic: True
+  check_stability: False

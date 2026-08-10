@@ -1,0 +1,20 @@
+name: target-char
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scikit-learn
+  - biopython
+  - freesasa
+  - dssp
+  - pyyaml
+  
+  - matplotlib
+  - seaborn
+
+  - pip
+  - pip:
+      - umap-learn
+      - hdbscan

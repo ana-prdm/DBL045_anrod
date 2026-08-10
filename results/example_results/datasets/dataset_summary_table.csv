@@ -1,0 +1,4 @@
+Dataset,Proteins/Targets,Interfaces,Residues,Binders,Interface residues,Interface residues (%),Non-interface residues,Non-interface residues (%),Source,Purpose
+PPI1,995,995,136732,,31868,23.3,104864,76.7,Experimental,Train residue-scoring model
+PPI2,1000,1000,146501,,33569,22.9,112932,77.1,Experimental,Patch identification and clustering
+MA,18,18,2099,3190.0,406,19.3,1352,64.4,De novo predicted,Metric evaluation and threshold selection

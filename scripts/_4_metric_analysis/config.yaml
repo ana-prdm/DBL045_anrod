@@ -1,0 +1,15 @@
+# Configuration file for the protein hotspot identification pipeline
+
+# Add your target pdb file into the 'input_pdb' folder and specify the file name here
+
+#pdb_file: "test_fgf2.pdb" # Input PDB file name
+
+# Thresholds and parameters for the pipeline
+# Modify these parameters as needed to optimize hotspot identification for your specific protein
+
+sasa:
+  surface_threshold: 0.05
+
+flexibility:
+  input_type: "AlphaFold"  # Change as needed: "X-ray", "AlphaFold", "NMR", CryoEM will be treated as "X-ray"
+
